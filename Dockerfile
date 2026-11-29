@@ -21,6 +21,10 @@ COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
 WORKDIR /var/www
 COPY . /var/www
 
+# Install production dependencies via Composer
+ENV COMPOSER_ALLOW_SUPERUSER=1
+RUN composer install --no-dev --no-interaction --prefer-dist --optimize-autoloader
+
 # Permission Folder
 RUN chown -R www-data:www-data /var/www \
     && chmod -R 775 /var/www/storage \
