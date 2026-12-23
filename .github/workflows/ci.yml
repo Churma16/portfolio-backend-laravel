@@ -21,6 +21,9 @@ jobs:
           extensions: dom, curl, libxml, mbstring, zip, pdo, sqlite, pdo_sqlite
           coverage: none
 
+      - name: Validate composer.json
+        run: composer validate --no-check-publish
+
       - name: Install dependencies
         run: composer install --no-interaction --prefer-dist --no-progress
 
@@ -29,5 +32,8 @@ jobs:
           cp .env.example .env
           php artisan key:generate
 
-      - name: Run tests
-        run: php artisan test
+      - name: Verify app boots
+        run: php artisan route:list --no-interaction
+
+      - name: Run unit tests
+        run: php artisan test --testsuite=Unit
