@@ -1,4 +1,4 @@
-FROM php:8.2-fpm-alpine
+FROM php:8.6-fpm-alpine
 
 # Install runtime libraries, compile PHP extensions, and remove build deps in one layer
 RUN apk add --no-cache \
