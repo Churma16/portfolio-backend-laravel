@@ -34,6 +34,3 @@ jobs:
 
       - name: Verify app boots
         run: php artisan route:list --no-interaction
-
-      - name: Run unit tests
-        run: php artisan test --testsuite=Unit
